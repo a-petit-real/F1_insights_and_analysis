@@ -74,6 +74,7 @@ import { ROUND22_EL1_FR_HTML } from "../22/el1-fr";
 import { ROUND22_EL2_FR_HTML } from "../22/el2-fr";
 import { ROUND22_EL3_FR_HTML } from "../22/el3-fr";
 import { ROUND22_QUALI_FR_HTML } from "../22/quali-fr";
+import { ROUND22_ANALYSE_FR_HTML } from "../22/analyse-fr";
 import { useRoundSpoilerState } from "../../../lib/spoilerGuard";
 import { useLangPref } from "../../../lib/langPref";
 import { PTW_PICKS } from "../../../lib/ptwPicks";
@@ -511,6 +512,7 @@ const ANALYSE_FR_HTML = {
   19: ROUND19_ANALYSE_FR_HTML,
   20: ROUND20_ANALYSE_FR_HTML,
   21: ROUND21_ANALYSE_FR_HTML,
+  22: ROUND22_ANALYSE_FR_HTML,
 };
 
 // Duel course en dur (cf. GHOST_LAP_REPLAYS pour les qualifications, même
