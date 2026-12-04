@@ -82,14 +82,18 @@
 //   saison, pas des réactions à cette séance précise, pour ne pas les faire
 //   passer pour autre chose qu'elles ne sont.
 //
-// Tentative explicitement infructueuse : plusieurs URLs plausibles sur
-// Motorsport.com et The Race n'ont renvoyé que du contenu de la vraie saison
-// 2025 (classements, noms d'écuries incompatibles avec la grille 2026) ou
-// une erreur 404 — écartées conformément à la règle de vérification du
-// contenu réellement fetché. Aucune analyse technique dédiée (par
-// opposition à un compte-rendu de séance) n'a pu être trouvée publiée aussi
-// peu de temps après la fin de la séance — signalé honnêtement plutôt que
-// comblé par une deuxième source technique de façade.
+// Tentative explicitement infructueuse (recherche étendue sur l'ensemble des
+// sites "Technique/Analytique" listés dans docs/SOURCES.md, pour satisfaire
+// la règle des 2 sources techniques minimum) : Motorsport.com, The Race,
+// RaceFans.net, JA on F1 et Motorsport Magazine n'ont chacun renvoyé que du
+// contenu de la vraie saison 2025 (classements, noms d'écuries incompatibles
+// avec la grille 2026) ou aucun résultat du tout — écartés conformément à la
+// règle de vérification du contenu réellement fetché, jamais du titre ou de
+// l'URL seuls. Aucune analyse technique dédiée distincte d'un compte-rendu de
+// séance n'a pu être trouvée publiée aussi peu de temps (quelques heures)
+// après la fin de la séance — signalé honnêtement, avec Autosport comme
+// seule source technique/analytique disponible pour cet article, plutôt que
+// comblé par une deuxième source de façade ou une citation fabriquée.
 //
 // Analyse Hamilton (règle éditoriale c-bis, 2026-11-09) : Lewis Hamilton a
 // pris part à cette séance (3e officiel, +0,292s). NIVEAU VOITURE : sur
@@ -258,7 +262,7 @@ export const ROUND23_EL1_FR_HTML = `
     <div class="srcgroup">
       <h5>Tentatives explicitement infructueuses</h5>
       <ul>
-        <li><span class="desc">Plusieurs URLs plausibles sur Motorsport.com et The Race : contenu de la vraie saison 2025 ou erreur 404 — écartées conformément à la règle de vérification du contenu réellement fetché. Aucune analyse technique dédiée distincte d'un compte-rendu de séance n'a pu être trouvée publiée aussi peu de temps après la fin de la séance pour cette recherche — signalé honnêtement plutôt que comblé par une source de façade.</span></li>
+        <li><span class="desc">Recherche étendue à l'ensemble des sites "Technique/Analytique" de docs/SOURCES.md pour tenter de satisfaire la règle des 2 sources techniques minimum : Motorsport.com, The Race, RaceFans.net, JA on F1 et Motorsport Magazine — chacun n'a renvoyé que du contenu de la vraie saison 2025 (classements/écuries incompatibles avec la grille 2026) ou aucun résultat exploitable, écartés conformément à la règle de vérification du contenu réellement fetché. Aucune analyse technique dédiée distincte d'un compte-rendu de séance n'a pu être trouvée publiée aussi peu de temps (quelques heures) après la fin de la séance — signalé honnêtement : Autosport reste la seule source technique/analytique disponible pour cet article plutôt qu'une deuxième source de façade.</span></li>
       </ul>
     </div>
   </details>
