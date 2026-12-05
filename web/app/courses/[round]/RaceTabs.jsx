@@ -77,6 +77,7 @@ import { ROUND22_QUALI_FR_HTML } from "../22/quali-fr";
 import { ROUND22_ANALYSE_FR_HTML } from "../22/analyse-fr";
 import { ROUND23_EL1_FR_HTML } from "../23/el1-fr";
 import { ROUND23_EL2_FR_HTML } from "../23/el2-fr";
+import { ROUND23_EL3_FR_HTML } from "../23/el3-fr";
 import { useRoundSpoilerState } from "../../../lib/spoilerGuard";
 import { useLangPref } from "../../../lib/langPref";
 import { PTW_PICKS } from "../../../lib/ptwPicks";
@@ -626,6 +627,7 @@ const PRACTICE_FR_HTML = {
   23: {
     "Practice 1": ROUND23_EL1_FR_HTML,
     "Practice 2": ROUND23_EL2_FR_HTML,
+    "Practice 3": ROUND23_EL3_FR_HTML,
   },
 };
 
