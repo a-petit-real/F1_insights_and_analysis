@@ -76,8 +76,17 @@
 // Sourcing (minimum 4 sources indépendantes visées pour une EL3, 2
 // généralistes + 2 technique/analytique + institutionnel + communication
 // directe pilote, conformément à docs/OPERATIONS.md et docs/SOURCES.md lus
-// en entier avant rédaction) — SHORTFALL HONNÊTEMENT DOCUMENTÉ sur le volet
-// technique/analytique, comme pour l'EL1 de ce même round :
+// en entier avant rédaction) — PASSE DE CORRECTION (quelques heures après la
+// publication initiale au commit 427cf02, qualifications du même week-end en
+// cours) : le shortfall initial (2 sources généralistes, zéro
+// technique/analytique) est résolu ci-dessous. La cause du shortfall initial
+// est désormais claire : la première passe s'appuyait sur une recherche par
+// mots-clés (WebSearch), dont l'indexation accuse un retard sur la
+// publication sportive du jour même ; cette seconde passe interroge
+// directement les pages d'accueil/listings des sites visés via fetch-url.yml
+// (mode raw pour en extraire les liens réels), ce qui contourne ce retard
+// d'indexation et retrouve du contenu bien réel et déjà en ligne au moment de
+// la première passe.
 // - PlanetF1 (généraliste n°1, catégorie confirmée dans docs/SOURCES.md) :
 //   article dédié complet « F1 results: Abu Dhabi Grand Prix 2026 – FP3 (Yas
 //   Marina) » (Jamie Woodhouse, 05 déc. 2026 11h37), lu intégralement via
@@ -95,35 +104,80 @@
 //   Russell, et un paragraphe d'analyse de données de rythme (qualification
 //   vs course) comparant les quatre écuries de tête — base de la section
 //   prédictive finale.
-// - Tentatives réelles et infructueuses pour une source technique/analytique
-//   dédiée à cette séance précise, documentées plutôt que masquées :
-//   Autosport, Motorsport.com, The Race, RaceFans.net, F1Technical.net et
-//   Motorsport Magazine ont tous été interrogés par recherche ciblée
-//   (requêtes multiples, y compris par mots-clés distinctifs comme les noms
-//   de pilotes du top 10 et les écarts chiffrés) — chaque fois, seuls des
-//   résultats datés d'éditions précédentes du Grand Prix d'Abu Dhabi (2021 à
-//   2025) sont revenus, aucun contenu daté du 5 décembre 2026 trouvé sur
-//   aucun de ces domaines au moment de la rédaction. Gap signalé comme tel :
-//   cet article s'appuie sur deux sources généralistes plutôt que sur une
-//   source technique/analytique dédiée, faute d'alternative trouvée malgré
-//   ces tentatives réelles — même limite déjà rencontrée sur l'EL1 de ce
-//   round (1 seule source technique/analytique alors), aggravée ici à zéro.
+// - The Race (technique/analytique n°1, catégorie confirmée dans
+//   docs/SOURCES.md) : deux articles lus intégralement via fetch-url.yml.
+//   « What happened in final F1 practice session of 2026 » (Jack Cozens, 05
+//   déc. 2026) — compte-rendu dédié de cette EL3 précise, confirme
+//   l'intégralité du classement et apporte un détail inédit sur le
+//   tête-à-queue de Russell (toute la puissance électrique délivrée d'un coup
+//   à l'apex) repris en section 01. « What's left Mercedes and Ferrari
+//   adrift of McLaren and Red Bull » (Jon Noble, 04 déc. 2026, veille de
+//   cette EL3) — analyse technique de fond sur les difficultés
+//   Mercedes/Ferrari observées le vendredi, avec citations directes de
+//   responsables techniques (Bradley Lord/Mercedes, Pierre Wache/Red Bull,
+//   Randy Singh/McLaren) et de Pirelli (Simone Berra) sur le graining ; datée
+//   de la veille de cette EL3 mais directement explicative du motif
+//   structurel qui s'y confirme (Ferrari/Mercedes hors du top 6), reprise en
+//   section 05.
+// - Autosport (technique/analytique n°2, catégorie confirmée dans
+//   docs/SOURCES.md) : « F1 Abu Dhabi GP: Norris gives McLaren advantage by
+//   topping final practice » (Ronald Vording, 05 déc. 2026 11h39), lu
+//   intégralement via fetch-url.yml — compte-rendu dédié de cette EL3
+//   précise, confirme l'absence de dégâts sur la voiture de Russell après le
+//   tête-à-queue et détaille la chronologie de la séance (Antonelli référence
+//   initiale à 1:26,463 sur medium après plus de 15 minutes sans activité en
+//   piste, Hadjar devançant Antonelli de deux dixièmes avant l'intervention
+//   de Verstappen).
+// - RacingNews365 (généraliste n°3, catégorie confirmée dans
+//   docs/SOURCES.md) : deux articles lus intégralement via fetch-url.yml.
+//   « 2026 F1 Abu Dhabi Grand Prix - Free Practice 3 results » (Jake Nichol,
+//   05 déc. 2026 12h32) — apporte un commentaire direct d'Hamilton absent des
+//   deux sources généralistes consultées lors de la première passe (le
+//   pilote « bemused » d'accuser un tel écart malgré un tour qu'il jugeait
+//   lui-même solide), repris en section 03 pour combler le trou de niveau
+//   pilotage signalé lors de la première passe. « Lando Norris fastest again
+//   as Max Verstappen issues 'never ever' complaint » (Nick Golding, 05 déc.
+//   2026 12h33) — confirme la plainte radio de Verstappen avec une citation
+//   plus précise (la voiture qui ne tourne « never ever ») et ajoute un
+//   détail institutionnel : Mercedes dit avoir identifié le pic de puissance
+//   du tête-à-queue de Russell dans sa propre télémétrie.
+// - Tentatives réelles mais toujours infructueuses lors de cette seconde
+//   passe, documentées plutôt que masquées : Motorsport.com (page de liste F1
+//   interrogée en mode raw, 266 liens extraits, aucun ne pointant vers un
+//   article lié à Abu Dhabi — rendu probablement dépendant du JavaScript
+//   côté client pour le fil d'articles) ; RaceFans.net (article dédié bel et
+//   bien identifié par son titre et sa date sur la page d'accueil — « Norris
+//   leads Russell in uneventful final practice session at Yas Marina », 05
+//   déc. 2026 — mais fetch direct de l'article refusé par le site, HTTP 403 ;
+//   gap signalé plutôt que cité sans lecture du corps du texte, conformément
+//   à la règle du projet de ne jamais citer un contenu non effectivement lu).
+//   F1Technical.net, Motorsport Magazine et JA on F1 non retestés lors de
+//   cette seconde passe : le seuil des 2 sources technique/analytique était
+//   déjà atteint via The Race et Autosport, nouvelle recherche jugée non
+//   nécessaire plutôt qu'omise par oubli.
 // - Communication directe pilote : message radio de Max Verstappen rapporté
 //   par GrandPrix247 pendant la séance (plainte sur l'équilibre de la
 //   voiture, sous-virage médian, la voiture qui « ne tourne pas »), repris
 //   ici comme transcription/paraphrase de radio d'équipe et non comme une
-//   citation média ordinaire — signalé explicitement comme tel. Tentative
-//   dédiée de recherche d'un article Verstappen.com (news.verstappen.com)
-//   ou d'un autre canal propre à un pilote pour cette séance précise :
-//   infructueuse, le site de Verstappen n'affiche au moment de la recherche
-//   que des articles datés de la précédente édition (2025) du même Grand
-//   Prix — gap signalé plutôt que comblé par un contenu hors-sujet.
+//   citation média ordinaire — signalé explicitement comme tel, et désormais
+//   corroboré par deux sources additionnelles (Autosport, RacingNews365) qui
+//   rapportent la même plainte avec des formulations légèrement différentes
+//   mais convergentes. Tentative dédiée de recherche d'un article
+//   Verstappen.com (news.verstappen.com) ou d'un autre canal propre à un
+//   pilote pour cette séance précise : infructueuse, le site de Verstappen
+//   n'affiche au moment de la recherche que des articles datés de la
+//   précédente édition (2025) du même Grand Prix — gap signalé plutôt que
+//   comblé par un contenu hors-sujet.
 // - Pirelli (institutionnel) : information de stratégie pneus (Soft/Medium
 //   recommandés pour la course, Hard testé le vendredi pour évaluer la
 //   viabilité d'un arrêt unique) reprise de GrandPrix247, qui cite l'analyse
 //   Pirelli sans lien direct vers pirelli.com — attribution faite à
 //   GrandPrix247 plutôt qu'à une lecture directe du site Pirelli, pour ne pas
-//   sur-attribuer la source.
+//   sur-attribuer la source. Complété lors de cette seconde passe par une
+//   citation directe du chef ingénieur Pirelli Simone Berra sur le niveau de
+//   graining (« light to moderate », sous contrôle), rapportée par The Race —
+//   attribution faite à The Race, qui a recueilli la citation en conférence
+//   de presse, pas à une lecture directe de pirelli.com.
 //
 // Analyse Hamilton (règle éditoriale c-bis, 2026-11-09) : Lewis Hamilton a
 // pris part à cette séance (7e officiel, 1:25,365, +0,463s, 18/19 tours
@@ -145,12 +199,19 @@
 // lectures sont rapportées telles quelles, sans être forcées dans un récit
 // unique — même traitement que la divergence pace/vitesse de pointe
 // documentée en EL1/EL2 de ce round. NIVEAU PILOTAGE : aucun message radio
-// ni compte-rendu d'embarqué spécifique à Hamilton pour cette séance n'a été
-// trouvé dans les deux sources consultées (PlanetF1, GrandPrix247) ni dans
-// les tentatives de recherche dédiées — signalé explicitement plutôt
-// qu'improvisé. La décomposition par secteur ci-dessus reste la seule donnée
-// de niveau pilotage disponible pour cette séance ; aucun canal FastF1
-// n'est de toute façon applicable aux essais.
+// ni compte-rendu d'embarqué spécifique à Hamilton pour cette séance n'avait
+// été trouvé dans les deux sources consultées lors de la première passe
+// (PlanetF1, GrandPrix247) ni dans les tentatives de recherche dédiées —
+// signalé explicitement plutôt qu'improvisé. Trou partiellement comblé lors
+// de la seconde passe : RacingNews365 (Jake Nichol) rapporte qu'Hamilton
+// s'est dit « bemused » (perplexe) d'accuser un tel écart (+0,463s) alors
+// qu'il jugeait lui-même avoir produit un tour solide — une réaction du
+// pilote, pas un message radio ni un compte-rendu d'embarqué à proprement
+// parler, donc une donnée de niveau pilotage plus ténue que celle visée,
+// signalée comme telle plutôt que présentée comme équivalente à une
+// transcription radio. La décomposition par secteur ci-dessus reste la
+// donnée de niveau pilotage la plus précise disponible pour cette séance ;
+// aucun canal FastF1 n'est de toute façon applicable aux essais.
 //
 // Zéro contenu « people » : aucune information de ce type rencontrée dans
 // les deux sources consultées pour cette séance précise — pas de cas à
@@ -178,7 +239,7 @@ export const ROUND23_EL3_FR_HTML = `
   <div class="prose">
     <h2 class="sectitle"><span class="num">01</span> Norris confirme, Verstappen décroche, Russell évite le pire</h2>
     <p>Conditions stables et sèches pour cette dernière heure d'essais : 27°C d'air, piste à 37,8°C en début de séance refroidissant progressivement jusqu'à 32,7°C au drapeau à damier, sans pluie ni vent significatif — une évolution de piste classique qui favorise logiquement les tours posés en toute fin d'heure. Selon GrandPrix247, personne ne s'est risqué sur la piste dès le feu vert malgré des conditions jugées peu représentatives ; Nico Hulkenberg (Audi) a été le premier à sortir, après un quart d'heure d'attente généralisée. Arvid Lindblad a rapidement signalé que sa Racing Bulls tirait au freinage, Racing Bulls traversant un week-end compliqué en pannes moteur/boîte sur les deux voitures. À mi-séance, c'est Isack Hadjar qui occupait temporairement la tête provisoire devant Antonelli et Russell, Piastri et Norris complétant un instant le groupe de tête — un ordre encore très provisoire, les écuries de pointe retardant délibérément leurs tours de référence.</p>
-    <p>Verstappen, sorti tardivement sur pneu tendre, a pris la tête dès sa première tentative chronométrée. Russell a ensuite connu un tête-à-queue en sortie du dernier virage, drapeau jaune à la clé — sans toucher personne, malgré un évitement serré d'une Cadillac — rapportant par radio un pic de puissance inattendu à cet endroit précis, selon GrandPrix247. Dans le dernier quart d'heure, l'ensemble du peloton parti en medium est passé au tendre pour les simulations qualificatives : Norris a repris l'avantage avec 1:24,902, devant Russell, Piastri, Antonelli et Hadjar à dix minutes du drapeau. Verstappen, seulement 4e après son second relais, s'est alors plaint par radio d'un équilibre dégradé — sous-virage médian, voiture qui « ne tourne pas » — sans que des réglages tentés dans la foulée n'améliorent sensiblement la situation, selon GrandPrix247. La séance s'est conclue par des essais de départ, expliquant les tours nettement plus lents affichés par plusieurs pilotes de tête dans les tout derniers tours de la base de données.</p>
+    <p>Après plus de 15 minutes sans la moindre activité en piste, Antonelli a posé la première référence de la séance (1:26,463 sur medium), devant Russell à moins d'un dixième — ni McLaren ni Ferrari n'étaient alors en mesure de suivre ce rythme, selon Autosport. Hadjar a ensuite grappillé deux dixièmes sur Antonelli, avant que Verstappen, sorti tardivement sur pneu tendre, ne prenne la tête dès sa première tentative chronométrée. Russell a ensuite connu un tête-à-queue en sortie du dernier virage, drapeau jaune à la clé — sans toucher personne, malgré un évitement serré d'une Cadillac. Les versions convergent sur la cause : toute la puissance électrique du groupe propulseur délivrée d'un coup à l'apex, selon GrandPrix247, Autosport et The Race, un pic que Mercedes dit avoir identifié dans sa propre télémétrie selon RacingNews365. Dans le dernier quart d'heure, l'ensemble du peloton parti en medium est passé au tendre pour les simulations qualificatives : Norris a repris l'avantage avec 1:24,902, devant Russell, Piastri, Antonelli et Hadjar à dix minutes du drapeau. Verstappen, seulement 4e après son second relais, s'est alors plaint par radio d'un équilibre dégradé — sous-virage médian, voiture qui, selon RacingNews365, ne tourne « never ever » (littéralement « jamais, absolument jamais ») — sans que des réglages tentés dans la foulée n'améliorent sensiblement la situation, selon GrandPrix247. La séance s'est conclue par des essais de départ, expliquant les tours nettement plus lents affichés par plusieurs pilotes de tête dans les tout derniers tours de la base de données.</p>
   </div>
 </section>
 
@@ -209,7 +270,7 @@ export const ROUND23_EL3_FR_HTML = `
   <div class="prose">
     <h2 class="sectitle"><span class="num">03</span> Hamilton/Leclerc : deux lectures qui ne coïncident pas</h2>
     <p>Lewis Hamilton termine 7e de cette EL3 (1:25,365, +0,463s, 18 tours chronométrés sur 19 selon la base), devant son coéquipier pour la première fois ce week-end sur le tour sec. NIVEAU VOITURE : sur leurs tours de référence officiels respectifs, tous deux sur gomme tendre, Hamilton devance Leclerc de 0,107s (85,365 contre 85,472). La décomposition par secteur montre que cet avantage ne vient pas d'une seule portion de piste dominante : Leclerc reste plus rapide de 0,097s en secteur 1 (17,355 contre 17,452), mais Hamilton reprend 0,124s en secteur 2 (36,580 contre 36,704) et 0,080s en secteur 3 (31,333 contre 31,413) — l'avantage net d'Hamilton vient des secteurs 2 et 3. Fait notable : la vitesse de pointe est rigoureusement identique sur ces deux tours (288 km/h chacun, valeur brute du capteur, aucune estimation) — l'écart ne s'explique donc par aucune différence de vitesse en ligne droite, plutôt par le comportement en virage ou en freinage.</p>
-    <p>Lecture inverse sur le seul segment directement comparable entre les deux Ferrari cette séance : leur relais medium d'ouverture (même composé, fenêtre de tours équivalente). Moyenne des tours propres retenus après filtre 103% : 1:27,364 pour Leclerc (2 tours gardés) contre 1:27,593 pour Hamilton (2 tours gardés) — Leclerc plus rapide de 0,229s/tour en rythme medium frais, un résultat opposé à la hiérarchie du tour sec rapportée ci-dessus. Les deux lectures sont rapportées telles quelles plutôt que forcées dans un récit unique : sur cette séance, Hamilton a l'avantage au tour sec, Leclerc au rythme medium frais. NIVEAU PILOTAGE : aucun message radio ni compte-rendu d'embarqué spécifique à Hamilton pour cette séance n'a été trouvé dans les deux sources consultées (PlanetF1, GrandPrix247), ni dans une tentative de recherche dédiée sur un éventuel article Verstappen.com ou canal propre à un pilote — signalé explicitement plutôt qu'improvisé. La décomposition par secteur ci-dessus reste la seule donnée de niveau pilotage disponible ; aucun canal FastF1 n'est de toute façon applicable aux essais.</p>
+    <p>Lecture inverse sur le seul segment directement comparable entre les deux Ferrari cette séance : leur relais medium d'ouverture (même composé, fenêtre de tours équivalente). Moyenne des tours propres retenus après filtre 103% : 1:27,364 pour Leclerc (2 tours gardés) contre 1:27,593 pour Hamilton (2 tours gardés) — Leclerc plus rapide de 0,229s/tour en rythme medium frais, un résultat opposé à la hiérarchie du tour sec rapportée ci-dessus. Les deux lectures sont rapportées telles quelles plutôt que forcées dans un récit unique : sur cette séance, Hamilton a l'avantage au tour sec, Leclerc au rythme medium frais. NIVEAU PILOTAGE : aucun message radio ni compte-rendu d'embarqué spécifique à Hamilton pour cette séance n'avait été trouvé dans les deux sources consultées lors de la première passe (PlanetF1, GrandPrix247), ni dans une tentative de recherche dédiée sur un éventuel article Verstappen.com ou canal propre à un pilote — signalé explicitement plutôt qu'improvisé. RacingNews365 apporte, lors d'une seconde passe de recherche, une réaction directe du pilote qui comble partiellement ce trou : Hamilton s'est dit perplexe (« bemused ») d'accuser 0,463s alors qu'il jugeait lui-même avoir produit un tour solide — une réaction rapportée par un journaliste, pas une transcription radio, donc une donnée plus ténue que celle visée, signalée comme telle. La décomposition par secteur ci-dessus reste la donnée de niveau pilotage la plus précise disponible ; aucun canal FastF1 n'est de toute façon applicable aux essais.</p>
   </div>
 </section>
 
@@ -253,14 +314,15 @@ export const ROUND23_EL3_FR_HTML = `
 <section class="block" id="sec-el3-5">
   <div class="prose">
     <h2 class="sectitle">Le contexte du week-end</h2>
-    <p>Séance globalement propre malgré deux incidents sans conséquence sportive directe : le tête-à-queue de Russell en sortie de dernier virage (pic de puissance signalé par radio, aucun contact) et un rapprochement entre Liam Lawson et Sergio Perez évité de peu, selon GrandPrix247. Arvid Lindblad a signalé un problème de freinage sur sa Racing Bulls dès le début de l'heure, dans un week-end déjà marqué par des soucis de moteur et de boîte sur les deux voitures de l'écurie. Pirelli, cité par GrandPrix247, recommande les gommes tendre et medium pour la course — un ou deux arrêts selon la stratégie — tout en notant que plusieurs écuries ont testé la gomme dure le vendredi pour évaluer la viabilité d'un arrêt unique.</p>
+    <p>Séance globalement propre malgré deux incidents sans conséquence sportive directe : le tête-à-queue de Russell en sortie de dernier virage (pic de puissance signalé par radio, aucun contact) et un rapprochement entre Liam Lawson et Sergio Perez évité de peu, selon GrandPrix247. Arvid Lindblad a signalé un problème de freinage sur sa Racing Bulls dès le début de l'heure, dans un week-end déjà marqué par des soucis de moteur et de boîte sur les deux voitures de l'écurie. Pirelli, cité par GrandPrix247, recommande les gommes tendre et medium pour la course — un ou deux arrêts selon la stratégie — tout en notant que plusieurs écuries ont testé la gomme dure le vendredi pour évaluer la viabilité d'un arrêt unique. Le chef ingénieur Pirelli Simone Berra a précisé, cité par The Race, que le niveau de graining reste « light to moderate » (léger à modéré) et sous contrôle, nettement inférieur à celui rencontré le week-end précédent au Qatar — une « limitation secondaire », pas le principal facteur de dégradation attendu pour la course, la dégradation thermique devant être le vrai sujet de gestion de course.</p>
+    <p>The Race (Jon Noble) apporte, dans une analyse publiée la veille de cette EL3 mais directement éclairante sur le motif qui s'y confirme, une explication technique au déficit Ferrari/Mercedes : chez Mercedes, le directeur adjoint Bradley Lord évoque un écart soudain de 0,5 à 0,75s par rapport à la domination du week-end précédent au Qatar, « quelque chose d'indépendant de [la] différence de spécification » entre les deux monoplaces de l'écurie qui reste à élucider ; Russell et Antonelli ont tous deux souffert de sous-virage et de surchauffe du train arrière, une combinaison délicate. Chez Ferrari, l'écurie avait sacrifié une partie de ses EL1 à des essais liés à 2027 (évaluation de la voiture sans son aileron d'échappement, concept interdit l'an prochain), et n'a ensuite jamais vraiment retrouvé son rythme sur le week-end — Hamilton, cité par The Race après l'EL2 du vendredi, décrivait déjà un équilibre « snappy, oversteering » (survirage nerveux et imprévisible) difficile à mettre dans la bonne fenêtre de fonctionnement des pneus. Côté Red Bull, le directeur technique Pierre Wache se dit « plus heureux qu'au Qatar » mais reconnaît encore des limites de sous-virage en dernier secteur et en relais long ; McLaren, par la voix de son directeur de course adjoint Randy Singh, juge la hiérarchie plus resserrée qu'elle ne le paraît sur le papier, les changements de réglages pouvant encore faire la différence samedi.</p>
   </div>
 </section>
 
 <section class="block" id="sec-el3-6">
   <div class="prose">
     <h2 class="sectitle">Ce qu'il faut surveiller en qualifications</h2>
-    <p>Trois séances, trois équipes différentes en tête : Verstappen en EL1, Norris en EL2 et en EL3 — deux victoires sur trois pour McLaren, et dans les deux séances les plus représentatives des conditions de qualifications (fin d'après-midi/nuit tombante plutôt que le plein jour de l'EL1). L'analyse de rythme citée par GrandPrix247 va dans le même sens sans trancher totalement : Red Bull garderait un léger avantage au tour sec (une dixième devant McLaren, Mercedes encore une dixième plus loin), mais McLaren et Red Bull seraient quasiment à égalité en rythme de course (0,02s d'écart) — deux lectures qui coexistent plutôt qu'une hiérarchie nette. Le signal le plus concret de cette EL3 va cependant à l'encontre de la pole théorique de Red Bull : la plainte radio de Verstappen sur l'équilibre de sa voiture (sous-virage médian, voiture qui « ne tourne pas »), non résolue par les réglages tentés en fin de séance selon GrandPrix247, après une EL1 où il avait pourtant dominé.</p>
+    <p>Trois séances, trois équipes différentes en tête : Verstappen en EL1, Norris en EL2 et en EL3 — deux victoires sur trois pour McLaren, et dans les deux séances les plus représentatives des conditions de qualifications (fin d'après-midi/nuit tombante plutôt que le plein jour de l'EL1). L'analyse de rythme citée par GrandPrix247 va dans le même sens sans trancher totalement : Red Bull garderait un léger avantage au tour sec (une dixième devant McLaren, Mercedes encore une dixième plus loin), mais McLaren et Red Bull seraient quasiment à égalité en rythme de course (0,02s d'écart) — deux lectures qui coexistent plutôt qu'une hiérarchie nette. Le signal le plus concret de cette EL3 va cependant à l'encontre de la pole théorique de Red Bull : la plainte radio de Verstappen sur l'équilibre de sa voiture (sous-virage médian, voiture qui « ne tourne pas »), non résolue par les réglages tentés en fin de séance selon GrandPrix247, après une EL1 où il avait pourtant dominé. Nuance apportée par The Race : sur les relais longs du vendredi, Verstappen restait en fait légèrement devant Norris (1:29,510 contre 1:29,690, tous deux sur gomme tendre) — la plainte radio de cette EL3 porte donc sur le tour sec et le ressenti d'équilibre, pas sur un effondrement du rythme de course mesuré la veille.</p>
     <p>Côté Ferrari, le signal est désormais répété plutôt qu'isolé : après un EL1 où Hamilton et Leclerc pointaient respectivement 3e et 2e, à moins de 0,3s de la référence, les deux Ferrari referment l'EL2 ET l'EL3 hors du top 6, à chaque fois autour d'une demi-seconde du meilleur temps (+0,463s/+0,570s cette fois). Selon l'analyse de rythme citée par GrandPrix247, Ferrari accuserait plus de trois dixièmes de retard en rythme de course également — un déficit qui ne se limite donc pas à la seule mise au point qualificative. À l'intérieur même de l'écurie, la hiérarchie Hamilton/Leclerc s'est inversée séance après séance sans se stabiliser : Leclerc devant en EL1, Hamilton devant au tour sec en EL2 et en EL3 — mais Leclerc plus rapide sur le seul segment de relais medium directement comparable cette EL3 (section 03). Georges Russell, enfin, mérite d'être suivi à part : 2e de cette EL3 malgré un tête-à-queue en cours de séance, et crédité par la même analyse de rythme d'un déficit de seulement 0,04s à McLaren en rythme de course — la trajectoire la plus nettement ascendante du week-end pour Mercedes.</p>
     <div class="callout">Rappel de méthode : cette prédiction s'appuie sur les trois classements de tour sec de l'EL1/EL2/EL3, sur le message radio de Verstappen rapporté par GrandPrix247 et sur le paragraphe d'analyse de rythme de la même source — pas sur un tableau de moyenne de relais dédié à cette EL3, dont la section 02 documente pourquoi il n'a pas pu être construit pour le groupe de tête.</div>
   </div>
@@ -268,7 +330,13 @@ export const ROUND23_EL3_FR_HTML = `
 
 <section class="block" id="sec-el3-7">
   <details class="sources">
-    <summary>Sources utilisées — EL3 Abu Dhabi (2 liens externes + base de données technique)</summary>
+    <summary>Sources utilisées — EL3 Abu Dhabi (7 liens externes + base de données technique) — mis à jour lors d'une seconde passe de sourcing</summary>
+    <div class="srcgroup">
+      <h5>Note sur cette mise à jour</h5>
+      <ul>
+        <li><span class="desc">Version publiée initialement avec seulement 2 sources (PlanetF1, GrandPrix247, toutes deux généralistes) et zéro source technique/analytique, sous le seuil minimal du projet malgré des tentatives réelles (Autosport, Motorsport.com, The Race, RaceFans.net, F1Technical.net, Motorsport Magazine interrogés par mots-clés via WebSearch). Quelques heures plus tard, une seconde passe interrogeant directement les pages d'accueil des sites visés (plutôt que par mots-clés) a retrouvé du contenu bien réel publié dès le matin du 5 décembre — l'indexation de recherche accusait un simple retard sur la publication sportive du jour même, pas une absence de couverture. Quatre sources supplémentaires ajoutées ci-dessous (The Race, Autosport, RacingNews365), portant le total à 5 sites / 7 articles et comblant à la fois le seuil des 4 sources et celui des 2 technique/analytique.</span></li>
+      </ul>
+    </div>
     <div class="srcgroup">
       <h5>Données de séance</h5>
       <ul>
@@ -280,8 +348,8 @@ export const ROUND23_EL3_FR_HTML = `
     <div class="srcgroup">
       <h5>Institutionnel / officiel et communication directe pilote</h5>
       <ul>
-        <li><span class="desc">Pirelli (via GrandPrix247, pas de lecture directe de pirelli.com cette passe) : recommandation Soft/Medium pour la course, test de la gomme dure le vendredi pour évaluer un arrêt unique.</span></li>
-        <li><span class="desc">Max Verstappen (communication directe, radio d'équipe) : plainte sur l'équilibre de la voiture (sous-virage médian, « the car doesn't turn ») après son second relais qualificatif, rapportée par GrandPrix247 — reprise ici comme transcription/paraphrase de radio, pas comme une citation média ordinaire. Tentative dédiée de recherche d'un article Verstappen.com pour cette séance précise : infructueuse (site affichant uniquement du contenu daté de l'édition 2025 du même Grand Prix au moment de la recherche).</span></li>
+        <li><span class="desc">Pirelli : recommandation Soft/Medium pour la course et test de la gomme dure le vendredi (via GrandPrix247, pas de lecture directe de pirelli.com), complétée par une citation directe du chef ingénieur Simone Berra sur le niveau de graining (« light to moderate », sous contrôle), rapportée par The Race.</span></li>
+        <li><span class="desc">Max Verstappen (communication directe, radio d'équipe) : plainte sur l'équilibre de la voiture (sous-virage médian) après son second relais qualificatif. Rapportée par GrandPrix247 (« the car doesn't turn ») et corroborée par Autosport et RacingNews365 (citation plus précise : « never ever » turning) — convergence de trois sources indépendantes sur le même message radio, reprise ici comme transcription/paraphrase et non comme une citation média ordinaire. Tentative dédiée de recherche d'un article Verstappen.com pour cette séance précise : toujours infructueuse lors des deux passes (site affichant uniquement du contenu daté de l'édition 2025 du même Grand Prix).</span></li>
       </ul>
     </div>
     <div class="srcgroup">
@@ -289,12 +357,24 @@ export const ROUND23_EL3_FR_HTML = `
       <ul>
         <li><a href="https://www.planetf1.com/news/f1-results-abu-dhabi-grand-prix-2026-fp3" data-desc="Article dédié complet (Jamie Woodhouse, 05 déc. 2026 11h37) : tableau officiel complet des 22 pilotes, base du correctif Gasly/Sainz. Lu intégralement via fetch-url.yml.">PlanetF1 — résultats complets EL3</a><span class="desc">PlanetF1</span></li>
         <li><a href="https://www.grandprix247.com/formula-1-news/abu-dhabi-grand-prix-fp3-advantage-lando-norris-as-max-verstappen-hits-trouble" data-desc="Article dédié complet (Jad Mallak, samedi 05 déc. 2026 12h30) : déroulé minute par minute de la séance, message radio de Verstappen, tête-à-queue de Russell, paragraphe d'analyse de rythme qualification/course par écurie. Lu intégralement via fetch-url.yml. ⚠️ Média tenu par un seul éditeur selon docs/SOURCES.md — utilisé ici uniquement pour des faits de séance vérifiables.">GrandPrix247 — Norris devant, Verstappen en difficulté</a><span class="desc">GrandPrix247</span></li>
+        <li><a href="https://racingnews365.com/2026-f1-abu-dhabi-grand-prix-free-practice-3-results" data-desc="Article dédié (Jake Nichol, 05 déc. 2026 12h32) : résultats de l'EL3 et réaction directe d'Hamilton (« bemused » par son écart malgré un tour qu'il jugeait solide), reprise en section 03. Lu intégralement via fetch-url.yml.">RacingNews365 — résultats EL3</a><span class="desc">RacingNews365</span></li>
+        <li><a href="https://racingnews365.com/lando-norris-fastest-again-as-max-verstappen-issues-never-ever-complaint" data-desc="Article dédié (Nick Golding, 05 déc. 2026 12h33) : déroulé de la séance, citation précise de la plainte radio de Verstappen (« never ever » turning), et confirmation par Mercedes du pic de puissance du tête-à-queue de Russell dans sa propre télémétrie. Lu intégralement via fetch-url.yml.">RacingNews365 — plainte « never ever » de Verstappen</a><span class="desc">RacingNews365</span></li>
       </ul>
     </div>
     <div class="srcgroup">
-      <h5>Analyse technique — tentatives documentées, infructueuses</h5>
+      <h5>Technique/Analytique</h5>
       <ul>
-        <li><span class="desc">Autosport, Motorsport.com, The Race, RaceFans.net, F1Technical.net et Motorsport Magazine : recherches ciblées répétées (requêtes multiples par mots-clés distinctifs de cette séance précise — noms du top 10, écarts chiffrés), aucun contenu daté du 5 décembre 2026 trouvé sur aucun de ces domaines au moment de la rédaction — uniquement des résultats d'éditions précédentes (2021 à 2025) du même Grand Prix. Gap honnêtement documenté plutôt que comblé artificiellement : cet article s'appuie sur deux sources généralistes plutôt que sur une source technique/analytique dédiée, faute d'alternative trouvée malgré ces tentatives réelles — même limite déjà rencontrée sur l'EL1 de ce round, aggravée ici (zéro source technique/analytique contre une alors).</span></li>
+        <li><a href="https://www.the-race.com/formula-1/f1-2026-abu-dhabi-gp-final-practice-norris-mclaren-fastest/" data-desc="Article dédié (Jack Cozens, 05 déc. 2026) : compte-rendu complet de cette EL3, classement intégral, détail du tête-à-queue de Russell (pic de puissance à l'apex) et de la plainte radio de Verstappen. Lu intégralement via fetch-url.yml.">The Race — compte-rendu de l'EL3</a><span class="desc">The Race</span></li>
+        <li><a href="https://www.the-race.com/formula-1/f1-abu-dhabi-gp-mercedes-ferrari-adrift-mclaren-red-bull-practice/" data-desc="Analyse technique (Jon Noble, 04 déc. 2026, veille de cette EL3) : explication du déficit Mercedes/Ferrari (balance/sous-virage/surchauffe pneu arrière chez Mercedes, essais 2027 sans aileron d'échappement ayant coûté du temps de mise au point chez Ferrari), citations directes de Bradley Lord (Mercedes), Pierre Wache (Red Bull), Randy Singh (McLaren) et Simone Berra (Pirelli). Datée de la veille mais directement explicative du motif structurel confirmé en EL3 ; reprise en section 05. Lu intégralement via fetch-url.yml.">The Race — pourquoi Mercedes et Ferrari sont distancés</a><span class="desc">The Race</span></li>
+        <li><a href="https://www.autosport.com/f1/news/f1-abu-dhabi-gp-norris-gives-mclaren-advantage-by-topping-final-practice/10880639/" data-desc="Article dédié (Ronald Vording, 05 déc. 2026 11h39) : compte-rendu complet de cette EL3, confirme l'absence de dégâts sur la voiture de Russell après son tête-à-queue, détaille la chronologie (référence initiale d'Antonelli, intervention de Hadjar puis de Verstappen). Lu intégralement via fetch-url.yml.">Autosport — compte-rendu de l'EL3</a><span class="desc">Autosport</span></li>
+      </ul>
+    </div>
+    <div class="srcgroup">
+      <h5>Tentatives documentées, toujours infructueuses lors de cette seconde passe</h5>
+      <ul>
+        <li><span class="desc">Motorsport.com : page de liste F1 interrogée directement en mode raw (266 liens extraits), aucun ne pointant vers un article lié à Abu Dhabi — rendu probablement dépendant du JavaScript côté client pour le fil d'articles, pas une absence de couverture confirmée.</span></li>
+        <li><span class="desc">RaceFans.net (classé « généraliste avec profondeur analytique » dans docs/SOURCES.md) : article dédié identifié par son titre et sa date sur la page d'accueil (« Norris leads Russell in uneventful final practice session at Yas Marina », 05 déc. 2026) — site bien à jour, donc — mais fetch direct de l'article refusé par le site (HTTP 403). Gap signalé plutôt que cité sans avoir lu le corps du texte, conformément à la règle du projet de ne jamais citer un contenu non effectivement lu.</span></li>
+        <li><span class="desc">F1Technical.net, Motorsport Magazine et JA on F1 : non retestés lors de cette seconde passe — le seuil des 2 sources technique/analytique était déjà atteint via The Race et Autosport, nouvelle recherche jugée non nécessaire plutôt qu'omise par oubli.</span></li>
       </ul>
     </div>
   </details>
